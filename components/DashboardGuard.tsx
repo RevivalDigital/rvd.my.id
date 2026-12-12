@@ -39,7 +39,7 @@
  
    if (checking) {
      return (
-       <div className="min-h-screen flex items-center justify-center bg-[#050709]">
+       <div className="min-h-screen flex items-center justify-center bg-[#0a0a0d]">
          <div className="card px-6 py-4 flex items-center gap-3">
            <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-ping" />
            <p className="text-xs text-[var(--text-secondary)]">Mengecek sesi dashboard…</p>

@@ -15,10 +15,10 @@ pb.autoCancellation(false);
 
 const typeConfig: Record<string, { icon: React.ElementType; color: string; bg: string; label: string }> = {
   commit: { icon: GitCommit, color: "var(--accent)", bg: "bg-[var(--accent-dim)]", label: "Commit" },
-  pull_request: { icon: GitPullRequest, color: "#1890ff", bg: "bg-blue-500/15", label: "Pull Request" },
-  merge: { icon: GitMerge, color: "#722ed1", bg: "bg-purple-500/15", label: "Merge" },
-  deploy: { icon: Zap, color: "#faad14", bg: "bg-yellow-500/15", label: "Deploy" },
-  issue: { icon: AlertCircle, color: "#ff4d4f", bg: "bg-red-500/15", label: "Issue" },
+  pull_request: { icon: GitPullRequest, color: "#93c5fd", bg: "bg-blue-500/15", label: "Pull Request" },
+  merge: { icon: GitMerge, color: "#d8b4fe", bg: "bg-purple-500/15", label: "Merge" },
+  deploy: { icon: Zap, color: "#fde68a", bg: "bg-yellow-500/15", label: "Deploy" },
+  issue: { icon: AlertCircle, color: "#fda4af", bg: "bg-red-500/15", label: "Issue" },
 };
 
 const prStatusColors: Record<string, string> = {
@@ -57,11 +57,11 @@ export default function GitPage() {
     const counts: Record<string, { commits: number; prs: number; color: string }> = {};
     records.forEach((r) => {
       const key = r.repo;
-      if (!counts[key]) counts[key] = { commits: 0, prs: 0, color: "#1890ff" };
+      if (!counts[key]) counts[key] = { commits: 0, prs: 0, color: "#93c5fd" };
       if (r.type === "commit") counts[key].commits += 1;
       if (r.type === "pull_request") counts[key].prs += 1;
     });
-    return Object.entries(counts).slice(0, 3).map(([repo, v]) => ({ repo, commits: v.commits, prs: v.prs, color: "#1890ff" }));
+    return Object.entries(counts).slice(0, 3).map(([repo, v]) => ({ repo, commits: v.commits, prs: v.prs, color: "#93c5fd" }));
   }, [records]);
 
   return (

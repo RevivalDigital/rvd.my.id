@@ -138,7 +138,7 @@ export default function SiteHealthPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white">
+    <div className="min-h-screen bg-[#0a0a0d] text-white">
       <Topbar title="Site Health" subtitle="Monitoring 10+ Services" />
       
       <div className="p-6 max-w-7xl mx-auto space-y-6">
@@ -166,7 +166,7 @@ export default function SiteHealthPage() {
 
         {/* Form */}
         {isCreateOpen && (
-          <form onSubmit={handleAddSite} className="bg-[#141414] p-4 rounded-xl border border-white/10 flex flex-wrap gap-3">
+          <form onSubmit={handleAddSite} className="bg-[#111116] p-4 rounded-xl border border-white/10 flex flex-wrap gap-3">
             <input placeholder="Site Name" className="bg-black border border-white/10 p-2 rounded-lg flex-1" value={formName} onChange={e => setFormName(e.target.value)} required />
             <input placeholder="https://..." className="bg-black border border-white/10 p-2 rounded-lg flex-1" value={formUrl} onChange={e => setFormUrl(e.target.value)} required />
             <button className="bg-emerald-500 text-black px-4 py-2 rounded-lg font-bold">Save</button>
@@ -178,7 +178,7 @@ export default function SiteHealthPage() {
           {sites.map((site) => {
             const cfg = statusConfig[site.status] || statusConfig.unknown;
             return (
-              <div key={site.id} className="bg-[#141414] border border-white/5 p-5 rounded-2xl hover:border-white/20 transition-all">
+              <div key={site.id} className="bg-[#111116] border border-white/5 p-5 rounded-2xl hover:border-white/20 transition-all">
                 <div className="flex justify-between items-start mb-6">
                   <div className="flex gap-4">
                     <div className={`w-3 h-3 mt-1.5 rounded-full ${cfg.dot} shadow-[0_0_10px_rgba(0,0,0,0.5)]`} />
@@ -209,7 +209,7 @@ export default function SiteHealthPage() {
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={site.chartData}>
                         <YAxis hide domain={['dataMin - 100', 'dataMax + 100']} />
-                        <Line type="step" dataKey="ms" stroke={site.status === 'up' ? '#10b981' : '#f59e0b'} strokeWidth={2} dot={false} />
+                        <Line type="step" dataKey="ms" stroke={site.status === 'up' ? '#a7f3d0' : '#fdba74'} strokeWidth={2} dot={false} />
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
@@ -232,7 +232,7 @@ export default function SiteHealthPage() {
 
 function StatCard({ label, value, icon, color }: any) {
   return (
-    <div className="bg-[#141414] border border-white/5 p-4 rounded-xl flex items-center gap-4">
+    <div className="bg-[#111116] border border-white/5 p-4 rounded-xl flex items-center gap-4">
       <div className={`p-3 bg-white/5 rounded-lg ${color}`}>{icon}</div>
       <div>
         <p className="text-[10px] text-gray-500 uppercase font-bold">{label}</p>

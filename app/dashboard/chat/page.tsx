@@ -82,9 +82,9 @@ type ReactionRecord = {
 };
 
 const avatarColors: Record<string, string> = {
-  Alex: "#00f5a0",
-  Rina: "#1890ff",
-  Dito: "#faad14",
+  Alex: "#c4b5fd",
+  Rina: "#93c5fd",
+  Dito: "#fde68a",
 };
 
 function getAvatarColor(name: string) {
@@ -93,7 +93,7 @@ function getAvatarColor(name: string) {
   for (let i = 0; i < name.length; i++) {
     hash = name.charCodeAt(i) + ((hash << 5) - hash);
   }
-  const colors = ["#00f5a0", "#1890ff", "#faad14", "#ff4d4f", "#9b59b6"];
+  const colors = ["#c4b5fd", "#93c5fd", "#fde68a", "#fda4af", "#d8b4fe"];
   return colors[Math.abs(hash) % colors.length];
 }
 

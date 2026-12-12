@@ -33,12 +33,12 @@ const typeLabels: Record<string, string> = {
 };
 
 const typeDefaultColor: Record<CalendarEvent["type"], string> = {
-  feature_release: "#00f5a0",
-  social_post: "#1890ff",
-  meeting: "#faad14",
-  deadline: "#ff8c00",
-  maintenance: "#ff4d4f",
-  review: "#722ed1",
+  feature_release: "#c4b5fd",
+  social_post: "#93c5fd",
+  meeting: "#fde68a",
+  deadline: "#fdba74",
+  maintenance: "#fda4af",
+  review: "#d8b4fe",
 };
 
 const pbBaseUrl =
@@ -73,7 +73,7 @@ export default function CalendarPage() {
   const [formDate, setFormDate] = useState("");
   const [formTime, setFormTime] = useState("");
   const [formAllDay, setFormAllDay] = useState(false);
-  const [formColor, setFormColor] = useState("#00f5a0");
+  const [formColor, setFormColor] = useState("#c4b5fd");
   const [formDescription, setFormDescription] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isDeleteConfirm, setIsDeleteConfirm] = useState(false);
@@ -278,7 +278,7 @@ export default function CalendarPage() {
     setFormDate(defaultDate);
     setFormTime("09:00");
     setFormAllDay(false);
-    setFormColor("#00f5a0");
+    setFormColor("#c4b5fd");
     setFormDescription("");
     setFormMode("create");
     setEditingEvent(null);
@@ -548,12 +548,12 @@ export default function CalendarPage() {
               <h3 className="text-xs font-bold uppercase tracking-widest text-[var(--text-muted)] mb-3">Event Types</h3>
               <div className="grid grid-cols-2 gap-2">
                 {[
-                  { label: "Release", color: "#00f5a0" },
-                  { label: "Social", color: "#1890ff" },
-                  { label: "Meeting", color: "#faad14" },
-                  { label: "Maintenance", color: "#ff4d4f" },
-                  { label: "Review", color: "#722ed1" },
-                  { label: "Deadline", color: "#ff8c00" },
+                  { label: "Release", color: "#c4b5fd" },
+                  { label: "Social", color: "#93c5fd" },
+                  { label: "Meeting", color: "#fde68a" },
+                  { label: "Maintenance", color: "#fda4af" },
+                  { label: "Review", color: "#d8b4fe" },
+                  { label: "Deadline", color: "#fdba74" },
                 ].map((item) => (
                   <div key={item.label} className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: item.color }} />
@@ -676,7 +676,7 @@ export default function CalendarPage() {
                         </span>
                         <button
                           type="button"
-                          className="px-2 py-1 rounded-lg bg-red-500/80 text-[11px] font-semibold text-white hover:bg-red-500 disabled:opacity-50"
+                          className="px-2 py-1 rounded-lg bg-red-500/80 text-[11px] font-semibold text-black hover:bg-red-500 disabled:opacity-50"
                           onClick={handleDeleteEvent}
                           disabled={isSubmitting}
                         >

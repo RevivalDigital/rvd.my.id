@@ -72,7 +72,7 @@ export default function SocialPage() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
             { label: "Total Posts", value: stats.total, color: "var(--text-primary)" },
-            { label: "Scheduled", value: stats.scheduled, color: "#1890ff" },
+            { label: "Scheduled", value: stats.scheduled, color: "#93c5fd" },
             { label: "Published", value: stats.published, color: "var(--accent)" },
             { label: "Draft", value: stats.draft, color: "var(--text-muted)" },
           ].map((s) => (
@@ -145,9 +145,9 @@ export default function SocialPage() {
                   <div className="grid grid-cols-4 gap-2 pt-3 border-t border-[var(--border)]">
                     {[
                       { icon: Heart, val: post.analytics.likes, color: "#E1306C" },
-                      { icon: MessageCircle, val: post.analytics.comments, color: "#1890ff" },
-                      { icon: Share2, val: post.analytics.shares, color: "#00f5a0" },
-                      { icon: Eye, val: `${(post.analytics.reach / 1000).toFixed(1)}K`, color: "#faad14" },
+                      { icon: MessageCircle, val: post.analytics.comments, color: "#93c5fd" },
+                      { icon: Share2, val: post.analytics.shares, color: "#c4b5fd" },
+                      { icon: Eye, val: `${(post.analytics.reach / 1000).toFixed(1)}K`, color: "#fde68a" },
                     ].map((a, i) => (
                       <div key={i} className="text-center">
                         <a.icon size={13} style={{ color: a.color }} className="mx-auto mb-0.5" />

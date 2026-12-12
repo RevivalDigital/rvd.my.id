@@ -37,7 +37,7 @@ export default function ProjectsPage() {
   const [formName, setFormName] = useState("");
   const [formDescription, setFormDescription] = useState("");
   const [formStatus, setFormStatus] = useState<Project["status"]>("active");
-  const [formColor, setFormColor] = useState("#00f5a0");
+  const [formColor, setFormColor] = useState("#c4b5fd");
   const [formOwnerId, setFormOwnerId] = useState("");
   const [formMemberIds, setFormMemberIds] = useState<string[]>([]);
   const [formDueDate, setFormDueDate] = useState("");
@@ -129,7 +129,7 @@ export default function ProjectsPage() {
     setFormName("");
     setFormDescription("");
     setFormStatus("active");
-    setFormColor("#00f5a0");
+    setFormColor("#c4b5fd");
     const defaultOwner =
       authModel && authModel.id
         ? (authModel.id as string)
@@ -148,7 +148,7 @@ export default function ProjectsPage() {
     setFormName(project.name);
     setFormDescription(project.description || "");
     setFormStatus(project.status);
-    setFormColor(project.color || "#00f5a0");
+    setFormColor(project.color || "#c4b5fd");
     const ownerId = project.owner || "";
     setFormOwnerId(ownerId);
     const memberIds = Array.isArray(project.members) ? project.members : [];
@@ -332,9 +332,9 @@ export default function ProjectsPage() {
                         <div className="flex items-center gap-3">
                           <div
                             className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
-                            style={{ background: `${p.color || "#00f5a0"}20` }}
+                            style={{ background: `${p.color || "#c4b5fd"}20` }}
                           >
-                            <Circle size={14} style={{ color: p.color || "#00f5a0" }} />
+                            <Circle size={14} style={{ color: p.color || "#c4b5fd" }} />
                           </div>
                           <div className="min-w-0">
                             <p className="text-sm font-medium truncate">{p.name}</p>

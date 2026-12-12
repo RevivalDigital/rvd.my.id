@@ -62,12 +62,12 @@ const formatAgo = (iso: string) => {
 };
 
 const typeDefaultColor: Record<CalendarEvent["type"], string> = {
-  feature_release: "#00f5a0",
-  social_post: "#1890ff",
-  meeting: "#faad14",
-  deadline: "#ff8c00",
-  maintenance: "#ff4d4f",
-  review: "#722ed1",
+  feature_release: "#c4b5fd",
+  social_post: "#93c5fd",
+  meeting: "#fde68a",
+  deadline: "#fdba74",
+  maintenance: "#fda4af",
+  review: "#d8b4fe",
 };
 
 type WidgetSiteStatus = "up" | "down" | "degraded" | "unknown";
@@ -247,9 +247,9 @@ export default function DashboardPage() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             { label: "Active Tasks", value: taskStats.inProgress, icon: CheckSquare, sub: `${taskStats.total} total`, color: "var(--accent)" },
-            { label: "Commits Today", value: 7, icon: GitCommit, sub: "3 repos", color: "#1890ff" },
-            { label: "Social Reach", value: "14.2K", icon: TrendingUp, sub: "+18% this week", color: "#722ed1" },
-            { label: "Team Online", value: 3, icon: Users, sub: "5 members", color: "#faad14" },
+            { label: "Commits Today", value: 7, icon: GitCommit, sub: "3 repos", color: "#93c5fd" },
+            { label: "Social Reach", value: "14.2K", icon: TrendingUp, sub: "+18% this week", color: "#d8b4fe" },
+            { label: "Team Online", value: 3, icon: Users, sub: "5 members", color: "#fde68a" },
           ].map((stat) => (
             <div key={stat.label} className="card card-hover p-4">
               <div className="flex items-start justify-between mb-3">
@@ -395,8 +395,8 @@ export default function DashboardPage() {
               <AreaChart data={engagementData} margin={{ top: 0, right: 0, bottom: 0, left: -20 }}>
                 <defs>
                   <linearGradient id="engGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#00f5a0" stopOpacity={0.2} />
-                    <stop offset="95%" stopColor="#00f5a0" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#c4b5fd" stopOpacity={0.2} />
+                    <stop offset="95%" stopColor="#c4b5fd" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <XAxis dataKey="day" tick={{ fontSize: 10, fill: "var(--text-muted)" }} axisLine={false} tickLine={false} />
@@ -405,13 +405,13 @@ export default function DashboardPage() {
                   contentStyle={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 12 }}
                   labelStyle={{ color: "var(--text-secondary)" }}
                 />
-                <Area type="monotone" dataKey="reach" stroke="#1890ff" strokeWidth={2} fill="none" dot={false} />
-                <Area type="monotone" dataKey="engagement" stroke="#00f5a0" strokeWidth={2} fill="url(#engGrad)" dot={false} />
+                <Area type="monotone" dataKey="reach" stroke="#93c5fd" strokeWidth={2} fill="none" dot={false} />
+                <Area type="monotone" dataKey="engagement" stroke="#c4b5fd" strokeWidth={2} fill="url(#engGrad)" dot={false} />
               </AreaChart>
             </ResponsiveContainer>
             <div className="flex gap-4 mt-2">
               <div className="flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
-                <div className="w-2 h-2 rounded-full bg-[#1890ff]" /><span>Reach</span>
+                <div className="w-2 h-2 rounded-full bg-[#93c5fd]" /><span>Reach</span>
               </div>
               <div className="flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
                 <div className="w-2 h-2 rounded-full bg-[var(--accent)]" /><span>Engagement</span>
