@@ -109,7 +109,7 @@ return (
   >
   {/* Logo */}
   <div className={`flex items-center gap-2.5 px-4 py-5 border-b border-[var(--border)] ${collapsed ? "justify-center" : ""}`}>
-  <div className="w-7 h-7 bg-[var(--accent)] rounded-lg flex items-center justify-center flex-shrink-0 glow-green">
+  <div className="w-7 h-7 bg-[var(--accent)] rounded-lg flex items-center justify-center flex-shrink-0 glow-accent">
   <span className="text-black font-bold text-sm">R</span>
   </div>
   {!collapsed && (

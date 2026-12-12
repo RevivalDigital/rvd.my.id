@@ -8,8 +8,8 @@ import PocketBase from "pocketbase";
 
 const COLUMNS: { id: TaskStatus; label: string; color: string }[] = [
   { id: "todo", label: "To Do", color: "var(--text-muted)" },
-  { id: "in_progress", label: "In Progress", color: "#1890ff" },
-{ id: "review", label: "Review", color: "#faad14" },
+  { id: "in_progress", label: "In Progress", color: "#93c5fd" },
+{ id: "review", label: "Review", color: "#fde68a" },
 { id: "done", label: "Done", color: "var(--accent)" },
 ];
 
@@ -30,9 +30,9 @@ const typeStyles: Record<string, string> = {
 };
 
 const avatarColors: Record<string, string> = {
-  Alex: "#00f5a0",
-  Rina: "#1890ff",
-  Dito: "#faad14",
+  Alex: "#c4b5fd",
+  Rina: "#93c5fd",
+  Dito: "#fde68a",
 };
 
 const pbBaseUrl =
@@ -1426,7 +1426,7 @@ process.env.NEXT_PUBLIC_PB_URL ||
         </button>
         <button
         type="button"
-        className="px-3 py-1.5 text-xs rounded-lg bg-red-500 text-white font-semibold hover:bg-red-600 disabled:opacity-50 inline-flex items-center gap-1.5"
+        className="px-3 py-1.5 text-xs rounded-lg bg-red-500 text-black font-semibold hover:bg-red-600 disabled:opacity-50 inline-flex items-center gap-1.5"
         onClick={handleConfirmDelete}
         disabled={isDeleting}
         >

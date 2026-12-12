@@ -42,11 +42,11 @@ type FileRecord = {
 };
 
 const categoryConfig: Record<string, { icon: React.ElementType; color: string; bg: string }> = {
-  design: { icon: Figma, color: "#9b59b6", bg: "bg-purple-500/15" },
-  document: { icon: FileText, color: "#1890ff", bg: "bg-blue-500/15" },
-  image: { icon: Image, color: "#00f5a0", bg: "bg-[var(--accent-dim)]" },
-  code: { icon: Code, color: "#faad14", bg: "bg-yellow-500/15" },
-  video: { icon: Video, color: "#ff4d4f", bg: "bg-red-500/15" },
+  design: { icon: Figma, color: "#d8b4fe", bg: "bg-purple-500/15" },
+  document: { icon: FileText, color: "#93c5fd", bg: "bg-blue-500/15" },
+  image: { icon: Image, color: "#c4b5fd", bg: "bg-[var(--accent-dim)]" },
+  code: { icon: Code, color: "#fde68a", bg: "bg-yellow-500/15" },
+  video: { icon: Video, color: "#fda4af", bg: "bg-red-500/15" },
 };
 
 export default function FilesPage() {
@@ -676,7 +676,7 @@ export default function FilesPage() {
                 </button>
                 <button
                   type="button"
-                  className="px-3 py-1.5 text-xs rounded-lg bg-red-500 text-white font-semibold hover:bg-red-600 disabled:opacity-50 inline-flex items-center gap-1.5"
+                  className="px-3 py-1.5 text-xs rounded-lg bg-red-500 text-black font-semibold hover:bg-red-600 disabled:opacity-50 inline-flex items-center gap-1.5"
                   onClick={handleDeleteConfirm}
                   disabled={isDeleting}
                 >

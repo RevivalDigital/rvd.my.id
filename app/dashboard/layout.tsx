@@ -6,7 +6,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     <DashboardGuard>
       <div className="flex min-h-screen">
         <Sidebar />
-        <main className="flex-1 min-w-0 overflow-hidden">
+        <main className="flex-1 min-w-0 overflow-hidden animate-fade-in">
           {children}
         </main>
       </div>

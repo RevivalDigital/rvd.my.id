@@ -109,7 +109,7 @@ interface CanvasConfig {
 
 // Available fonts
 const FONT_OPTIONS = [
-  { label: "DM Mono", value: "'DM Mono', monospace" },
+  { label: "Inter", value: "Inter, sans-serif" },
   { label: "Serif", value: "Georgia, serif" },
   { label: "Sans", value: "'Segoe UI', Arial, sans-serif" },
   { label: "Handwriting", value: "cursive" },
@@ -228,13 +228,13 @@ function buildFont(shape: Shape): string {
   const style = shape.fontItalic ? "italic " : "";
   const weight = shape.fontBold ? "bold " : "";
   const size = `${shape.fontSize || 18}px`;
-  const family = shape.fontFamily || "'DM Mono', monospace";
+  const family = shape.fontFamily || "Inter, sans-serif";
   return `${style}${weight}${size} ${family}`;
 }
 
-const COLORS = ["#e6edf3", "#00f5a0", "#1890ff", "#ff4d4f", "#faad14", "#722ed1", "#ff7a00", "#eb2f96"];
+const COLORS = ["#e6edf3", "#c4b5fd", "#93c5fd", "#fda4af", "#fde68a", "#d8b4fe", "#fdba74", "#f0abfc"];
 const STROKE_WIDTHS = [1, 2, 4, 8];
-const FILLS = ["transparent", "rgba(0,245,160,0.08)", "rgba(24,144,255,0.08)", "rgba(255,77,79,0.08)", "rgba(250,173,20,0.08)"];
+const FILLS = ["transparent", "rgba(196,181,253,0.08)", "rgba(24,144,255,0.08)", "rgba(255,77,79,0.08)", "rgba(250,173,20,0.08)"];
 const STORAGE_KEY = "rvd_whiteboard_v4";
 
 // ─── Draw background ──────────────────────────────────────────────────────────
@@ -284,8 +284,8 @@ function drawBgPattern(ctx: CanvasRenderingContext2D, config: CanvasConfig, pan:
     }
   }
   ctx.restore();
-  if (config.showBorder) { ctx.save(); ctx.strokeStyle = "rgba(0,245,160,0.25)"; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]); ctx.strokeRect(sx, sy, sw, sh); ctx.setLineDash([]); ctx.restore(); }
-  ctx.save(); ctx.font = "11px 'DM Mono', monospace"; ctx.fillStyle = "rgba(0,245,160,0.35)"; ctx.textBaseline = "top";
+  if (config.showBorder) { ctx.save(); ctx.strokeStyle = "rgba(196,181,253,0.25)"; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]); ctx.strokeRect(sx, sy, sw, sh); ctx.setLineDash([]); ctx.restore(); }
+  ctx.save(); ctx.font = "11px Inter, sans-serif"; ctx.fillStyle = "rgba(196,181,253,0.35)"; ctx.textBaseline = "top";
   ctx.fillText(`${config.width} × ${config.height} px`, sx + 8, sy + 8); ctx.restore();
 }
 
@@ -298,7 +298,7 @@ export default function WhiteboardPage() {
   const [strokeWidth, setStrokeWidth] = useState(2);
   const [drawStyle, setDrawStyle] = useState<DrawStyle>("rough");
   const [fontSize, setFontSize] = useState(18);
-  const [fontFamily, setFontFamily] = useState("'DM Mono', monospace");
+  const [fontFamily, setFontFamily] = useState("Inter, sans-serif");
   const [fontBold, setFontBold] = useState(false);
   const [fontItalic, setFontItalic] = useState(false);
   const [shapes, setShapes] = useState<Shape[]>([]);
@@ -320,7 +320,7 @@ export default function WhiteboardPage() {
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviteSent, setInviteSent] = useState(false);
   const [linkCopied, setLinkCopied] = useState(false);
-  const [collaborators] = useState([{ name: "You", color: "#00f5a0", initials: "YO" }]);
+  const [collaborators] = useState([{ name: "You", color: "#c4b5fd", initials: "YO" }]);
 
   // Text editing
   const [textActive, setTextActive] = useState(false);
@@ -490,7 +490,7 @@ export default function WhiteboardPage() {
     if (selected) {
       const bbox = getBBox(shape);
       ctx.save();
-      ctx.strokeStyle = "#00f5a0"; ctx.lineWidth = 1.5 / zoomRef.current;
+      ctx.strokeStyle = "#c4b5fd"; ctx.lineWidth = 1.5 / zoomRef.current;
       ctx.setLineDash([4 / zoomRef.current, 3 / zoomRef.current]);
       ctx.strokeRect(bbox.x - 4, bbox.y - 4, bbox.w + 8, bbox.h + 8);
       ctx.setLineDash([]);
@@ -499,7 +499,7 @@ export default function WhiteboardPage() {
         const handles = getHandles({ x: bbox.x - 4, y: bbox.y - 4, w: bbox.w + 8, h: bbox.h + 8 });
         const hs = HANDLE_SIZE / zoomRef.current;
         for (const pos of Object.values(handles)) {
-          ctx.fillStyle = "#fff"; ctx.strokeStyle = "#00f5a0"; ctx.lineWidth = 1.5 / zoomRef.current;
+          ctx.fillStyle = "#fff"; ctx.strokeStyle = "#c4b5fd"; ctx.lineWidth = 1.5 / zoomRef.current;
           ctx.fillRect(pos.x - hs / 2, pos.y - hs / 2, hs, hs);
           ctx.strokeRect(pos.x - hs / 2, pos.y - hs / 2, hs, hs);
         }
@@ -830,7 +830,7 @@ export default function WhiteboardPage() {
 
     // btn style helper
     const styleBtnStyle = (active: boolean): React.CSSProperties => ({
-      flex: 1, padding: "6px 0", borderRadius: 8, cursor: "pointer", fontSize: 11, fontFamily: "monospace",
+      flex: 1, padding: "6px 0", borderRadius: 8, cursor: "pointer", fontSize: 11, fontFamily: "var(--font-inter)",
       border: active ? "1.5px solid var(--accent-border)" : "1px solid var(--border)",
                                                                      background: active ? "var(--accent-dim)" : "var(--surface-2)",
                                                                      color: active ? "var(--accent)" : "var(--text-secondary)", fontWeight: active ? 700 : 400, transition: "all 0.15s",
@@ -857,18 +857,18 @@ export default function WhiteboardPage() {
           <div style={{ marginBottom: 6, display: "flex", gap: 6, alignItems: "center", background: "rgba(13,17,23,0.95)", border: "1px solid var(--border)", padding: "6px 8px", borderRadius: 10, flexWrap: "wrap" }}>
           {/* Font family */}
           <select value={fontFamily} onChange={e => setFontFamily(e.target.value)}
-          style={{ padding: "3px 6px", borderRadius: 6, background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--text-primary)", fontSize: 11, fontFamily: "monospace", cursor: "pointer", outline: "none" }}>
+          style={{ padding: "3px 6px", borderRadius: 6, background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--text-primary)", fontSize: 11, fontFamily: "var(--font-inter)", cursor: "pointer", outline: "none" }}>
           {FONT_OPTIONS.map(f => <option key={f.value} value={f.value}>{f.label}</option>)}
           </select>
           {/* Font size */}
           <select value={fontSize} onChange={e => setFontSize(Number(e.target.value))}
-          style={{ width: 56, padding: "3px 4px", borderRadius: 6, background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--text-primary)", fontSize: 11, fontFamily: "monospace", cursor: "pointer", outline: "none" }}>
+          style={{ width: 56, padding: "3px 4px", borderRadius: 6, background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--text-primary)", fontSize: 11, fontFamily: "var(--font-inter)", cursor: "pointer", outline: "none" }}>
           {FONT_SIZES.map(s => <option key={s} value={s}>{s}</option>)}
           </select>
           {/* Bold */}
-          <button onClick={() => setFontBold(v => !v)} style={{ width: 26, height: 26, borderRadius: 6, border: fontBold ? "1.5px solid var(--accent-border)" : "1px solid var(--border)", background: fontBold ? "var(--accent-dim)" : "transparent", color: fontBold ? "var(--accent)" : "var(--text-muted)", cursor: "pointer", fontFamily: "serif", fontSize: 13, fontWeight: 700 }}>B</button>
+          <button onClick={() => setFontBold(v => !v)} style={{ width: 26, height: 26, borderRadius: 6, border: fontBold ? "1.5px solid var(--accent-border)" : "1px solid var(--border)", background: fontBold ? "var(--accent-dim)" : "transparent", color: fontBold ? "var(--accent)" : "var(--text-muted)", cursor: "pointer", fontFamily: "var(--font-inter)", fontSize: 13, fontWeight: 700 }}>B</button>
           {/* Italic */}
-          <button onClick={() => setFontItalic(v => !v)} style={{ width: 26, height: 26, borderRadius: 6, border: fontItalic ? "1.5px solid var(--accent-border)" : "1px solid var(--border)", background: fontItalic ? "var(--accent-dim)" : "transparent", color: fontItalic ? "var(--accent)" : "var(--text-muted)", cursor: "pointer", fontFamily: "serif", fontSize: 13, fontStyle: "italic" }}>I</button>
+          <button onClick={() => setFontItalic(v => !v)} style={{ width: 26, height: 26, borderRadius: 6, border: fontItalic ? "1.5px solid var(--accent-border)" : "1px solid var(--border)", background: fontItalic ? "var(--accent-dim)" : "transparent", color: fontItalic ? "var(--accent)" : "var(--text-muted)", cursor: "pointer", fontFamily: "var(--font-inter)", fontSize: 13, fontStyle: "italic" }}>I</button>
           </div>
         )}
         <textarea ref={textareaRef} value={textVal} onChange={e => setTextVal(e.target.value)}
@@ -889,10 +889,10 @@ export default function WhiteboardPage() {
         }}
         placeholder={textTool === "sticky" ? "Write note..." : "Type text..."}
         />
-        <div style={{ fontSize: "10px", color: "var(--text-muted)", marginTop: 4, fontFamily: "monospace", background: "rgba(13,17,23,0.85)", padding: "2px 8px", borderRadius: 4 }}>
+        <div style={{ fontSize: "10px", color: "var(--text-muted)", marginTop: 4, fontFamily: "var(--font-inter)", background: "rgba(13,17,23,0.85)", padding: "2px 8px", borderRadius: 4 }}>
         {textTool === "text" ? "Enter = confirm • Shift+Enter = new line • Esc = cancel" : "Ctrl+Enter = confirm • Esc = cancel"}
         </div>
-        <button onClick={commitText} style={{ marginTop: 6, padding: "5px 16px", borderRadius: 6, background: "var(--accent)", color: "black", fontSize: 12, fontFamily: "monospace", fontWeight: 700, border: "none", cursor: "pointer", display: "block" }}>
+        <button onClick={commitText} style={{ marginTop: 6, padding: "5px 16px", borderRadius: 6, background: "var(--accent)", color: "black", fontSize: 12, fontFamily: "var(--font-inter)", fontWeight: 700, border: "none", cursor: "pointer", display: "block" }}>
         {editingId ? "✓ Update" : "✓ Insert"}
         </button>
         </div>
@@ -900,11 +900,11 @@ export default function WhiteboardPage() {
 
       {/* ── TOP ROW ── */}
       {/* LEFT: Collaborators badge */}
-      <div style={{ position: "absolute", top: TOP_Y, left: 16, zIndex: 40, display: "flex", alignItems: "center", gap: 8, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 99, padding: "5px 12px", fontSize: 11, fontFamily: "monospace", color: "var(--text-secondary)", boxShadow: "0 4px 20px rgba(0,0,0,0.3)" }}>
+      <div style={{ position: "absolute", top: TOP_Y, left: 16, zIndex: 40, display: "flex", alignItems: "center", gap: 8, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 99, padding: "5px 12px", fontSize: 11, fontFamily: "var(--font-inter)", color: "var(--text-secondary)", boxShadow: "0 4px 20px rgba(0,0,0,0.3)" }}>
       <div style={{ display: "flex", alignItems: "center" }}>{collaborators.map((c, i) => <div key={i} title={c.name} style={{ width: 22, height: 22, borderRadius: "50%", background: c.color, border: "2px solid var(--surface)", marginLeft: i > 0 ? -6 : 0, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8, fontWeight: 700, color: "#000" }}>{c.initials}</div>)}</div>
       <span>{collaborators.length} active</span>
       {saveStatus === "saved" && <span style={{ color: "var(--accent)", display: "flex", alignItems: "center", gap: 3 }}><CheckCircle2 size={11} /> Saved</span>}
-      <button onClick={() => setShowInvite(true)} style={{ display: "flex", alignItems: "center", gap: 5, padding: "3px 10px", borderRadius: 99, background: "var(--accent-dim)", border: "1px solid var(--accent-border)", color: "var(--accent)", fontSize: 11, fontFamily: "monospace", cursor: "pointer", fontWeight: 600 }}><UserPlus size={12} /> Invite</button>
+      <button onClick={() => setShowInvite(true)} style={{ display: "flex", alignItems: "center", gap: 5, padding: "3px 10px", borderRadius: 99, background: "var(--accent-dim)", border: "1px solid var(--accent-border)", color: "var(--accent)", fontSize: 11, fontFamily: "var(--font-inter)", cursor: "pointer", fontWeight: 600 }}><UserPlus size={12} /> Invite</button>
       </div>
 
       {/* CENTER: Action bar */}
@@ -915,18 +915,18 @@ export default function WhiteboardPage() {
       <button title="Save (Ctrl+S)" onClick={saveBoard} style={{ width: 32, height: 32, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 8, border: "none", background: saveStatus === "saved" ? "var(--accent-dim)" : "transparent", color: saveStatus === "saved" ? "var(--accent)" : "var(--text-secondary)", cursor: "pointer", transition: "all 0.3s" }}>{saveStatus === "saved" ? <CheckCircle2 size={14} /> : <Save size={14} />}</button>
       <button title="Load saved" onClick={loadBoard} style={{ width: 32, height: 32, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 8, border: "none", background: "transparent", color: "var(--text-secondary)", cursor: "pointer" }}><FolderOpen size={14} /></button>
       <div style={{ width: 1, height: 20, background: "var(--border)", margin: "0 4px" }} />
-      <button title="Export PNG" onClick={exportPNG} style={{ height: 32, display: "flex", alignItems: "center", gap: 5, padding: "0 10px", borderRadius: 8, border: "none", background: "transparent", color: "var(--text-secondary)", cursor: "pointer", fontSize: 11, fontFamily: "monospace" }}><Download size={14} /><span style={{ fontSize: 10, color: "var(--text-muted)" }}>PNG</span></button>
+      <button title="Export PNG" onClick={exportPNG} style={{ height: 32, display: "flex", alignItems: "center", gap: 5, padding: "0 10px", borderRadius: 8, border: "none", background: "transparent", color: "var(--text-secondary)", cursor: "pointer", fontSize: 11, fontFamily: "var(--font-inter)" }}><Download size={14} /><span style={{ fontSize: 10, color: "var(--text-muted)" }}>PNG</span></button>
       <div style={{ width: 1, height: 20, background: "var(--border)", margin: "0 4px" }} />
-      <button title="Clear all" onClick={clearAll} style={{ width: 32, height: 32, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 8, border: "none", background: "transparent", color: "#ff4d4f", cursor: "pointer" }}><Trash2 size={14} /></button>
+      <button title="Clear all" onClick={clearAll} style={{ width: 32, height: 32, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 8, border: "none", background: "transparent", color: "#fda4af", cursor: "pointer" }}><Trash2 size={14} /></button>
       </div>
 
       {/* RIGHT: Canvas settings + Zoom */}
       <div style={{ position: "absolute", top: TOP_Y, right: 16, zIndex: 40, display: "flex", alignItems: "center", gap: 6 }}>
-      <button onClick={() => setShowCanvasPanel(v => !v)} title="Canvas settings" style={{ display: "flex", alignItems: "center", gap: 6, padding: "5px 12px", height: 32, background: showCanvasPanel ? "var(--accent-dim)" : "var(--surface)", border: showCanvasPanel ? "1px solid var(--accent-border)" : "1px solid var(--border)", borderRadius: 99, color: showCanvasPanel ? "var(--accent)" : "var(--text-secondary)", fontSize: 11, fontFamily: "monospace", cursor: "pointer", boxShadow: "0 4px 20px rgba(0,0,0,0.3)", transition: "all 0.2s", whiteSpace: "nowrap" }}>
+      <button onClick={() => setShowCanvasPanel(v => !v)} title="Canvas settings" style={{ display: "flex", alignItems: "center", gap: 6, padding: "5px 12px", height: 32, background: showCanvasPanel ? "var(--accent-dim)" : "var(--surface)", border: showCanvasPanel ? "1px solid var(--accent-border)" : "1px solid var(--border)", borderRadius: 99, color: showCanvasPanel ? "var(--accent)" : "var(--text-secondary)", fontSize: 11, fontFamily: "var(--font-inter)", cursor: "pointer", boxShadow: "0 4px 20px rgba(0,0,0,0.3)", transition: "all 0.2s", whiteSpace: "nowrap" }}>
       <LayoutTemplate size={13} /><span style={{ maxWidth: 90, overflow: "hidden", textOverflow: "ellipsis" }}>{currentPresetLabel}</span>
       <ChevronDown size={11} style={{ transform: showCanvasPanel ? "rotate(180deg)" : "none", transition: "transform 0.2s" }} />
       </button>
-      <div style={{ display: "flex", alignItems: "center", gap: 4, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 99, padding: "4px 10px", boxShadow: "0 4px 20px rgba(0,0,0,0.3)", fontSize: 11, fontFamily: "monospace" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 4, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 99, padding: "4px 10px", boxShadow: "0 4px 20px rgba(0,0,0,0.3)", fontSize: 11, fontFamily: "var(--font-inter)" }}>
       <button onClick={() => setZoom(z => Math.max(z * 0.8, 0.2))} style={{ width: 24, height: 24, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 6, border: "1px solid var(--border)", background: "transparent", color: "var(--text-secondary)", cursor: "pointer" }}><ZoomOut size={11} /></button>
       <span style={{ color: "var(--text-secondary)", minWidth: 38, textAlign: "center" }}>{Math.round(zoom * 100)}%</span>
       <button onClick={() => setZoom(z => Math.min(z * 1.2, 5))} style={{ width: 24, height: 24, display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 6, border: "1px solid var(--border)", background: "transparent", color: "var(--text-secondary)", cursor: "pointer" }}><ZoomIn size={11} /></button>
@@ -939,51 +939,51 @@ export default function WhiteboardPage() {
       {showCanvasPanel && (
         <div style={{ position: "absolute", top: TOP_Y + 44, right: 16, zIndex: 50, width: 320, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, boxShadow: "0 16px 60px rgba(0,0,0,0.6)", overflow: "hidden" }}>
         <div style={{ padding: "14px 16px 12px", borderBottom: "1px solid var(--border)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}><LayoutTemplate size={14} style={{ color: "var(--accent)" }} /><span style={{ fontSize: 13, fontWeight: 700, color: "var(--text-primary)", fontFamily: "monospace" }}>Canvas Settings</span></div>
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}><LayoutTemplate size={14} style={{ color: "var(--accent)" }} /><span style={{ fontSize: 13, fontWeight: 700, color: "var(--text-primary)", fontFamily: "var(--font-inter)" }}>Canvas Settings</span></div>
         <button onClick={() => setShowCanvasPanel(false)} style={{ width: 24, height: 24, borderRadius: 6, border: "1px solid var(--border)", background: "transparent", color: "var(--text-muted)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}><X size={12} /></button>
         </div>
         <div style={{ padding: 16, display: "flex", flexDirection: "column", gap: 16, maxHeight: "calc(100vh - 160px)", overflowY: "auto" }}>
         <div>
-        <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "monospace", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.08em" }}>Canvas Size</p>
+        <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "var(--font-inter)", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.08em" }}>Canvas Size</p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 5 }}>
         {CANVAS_PRESETS.filter(p => p.w !== -1).map((preset) => {
           const realIdx = CANVAS_PRESETS.indexOf(preset);
           const isActive = selectedPreset === realIdx && (preset.w === 0 ? canvasConfig.width === 0 : canvasConfig.width === preset.w && canvasConfig.height === preset.h);
           return (
             <button key={preset.label} onClick={() => applyPreset(realIdx)} style={{ padding: "7px 10px", borderRadius: 8, textAlign: "left", border: isActive ? "1.5px solid var(--accent-border)" : "1px solid var(--border)", background: isActive ? "var(--accent-dim)" : "var(--surface-2)", cursor: "pointer", transition: "all 0.15s", display: "flex", alignItems: "center", gap: 7 }}>
-            <span style={{ fontSize: 12, fontWeight: 700, color: isActive ? "var(--accent)" : "var(--text-muted)", fontFamily: "monospace", minWidth: 20 }}>{preset.icon}</span>
-            <div><div style={{ fontSize: 11, color: isActive ? "var(--accent)" : "var(--text-primary)", fontFamily: "monospace", fontWeight: isActive ? 700 : 400 }}>{preset.label}</div>{preset.w > 0 && <div style={{ fontSize: 9, color: "var(--text-muted)", fontFamily: "monospace" }}>{preset.w}×{preset.h}</div>}</div>
+            <span style={{ fontSize: 12, fontWeight: 700, color: isActive ? "var(--accent)" : "var(--text-muted)", fontFamily: "var(--font-inter)", minWidth: 20 }}>{preset.icon}</span>
+            <div><div style={{ fontSize: 11, color: isActive ? "var(--accent)" : "var(--text-primary)", fontFamily: "var(--font-inter)", fontWeight: isActive ? 700 : 400 }}>{preset.label}</div>{preset.w > 0 && <div style={{ fontSize: 9, color: "var(--text-muted)", fontFamily: "var(--font-inter)" }}>{preset.w}×{preset.h}</div>}</div>
             </button>
           );
         })}
         </div>
         <div style={{ marginTop: 8, padding: 10, borderRadius: 10, background: "var(--surface-2)", border: "1px solid var(--border)" }}>
-        <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "monospace", marginBottom: 8 }}>Custom size (px)</p>
+        <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "var(--font-inter)", marginBottom: 8 }}>Custom size (px)</p>
         <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-        <div style={{ flex: 1 }}><div style={{ fontSize: 9, color: "var(--text-muted)", fontFamily: "monospace", marginBottom: 3 }}>Width</div><input type="number" value={customW} onChange={e => setCustomW(e.target.value)} style={{ width: "100%", padding: "6px 8px", borderRadius: 6, background: "var(--surface)", border: "1px solid var(--border)", color: "var(--text-primary)", fontSize: 12, fontFamily: "monospace", outline: "none" }} /></div>
+        <div style={{ flex: 1 }}><div style={{ fontSize: 9, color: "var(--text-muted)", fontFamily: "var(--font-inter)", marginBottom: 3 }}>Width</div><input type="number" value={customW} onChange={e => setCustomW(e.target.value)} style={{ width: "100%", padding: "6px 8px", borderRadius: 6, background: "var(--surface)", border: "1px solid var(--border)", color: "var(--text-primary)", fontSize: 12, fontFamily: "var(--font-inter)", outline: "none" }} /></div>
         <span style={{ color: "var(--text-muted)", fontSize: 14, paddingTop: 16 }}>×</span>
-        <div style={{ flex: 1 }}><div style={{ fontSize: 9, color: "var(--text-muted)", fontFamily: "monospace", marginBottom: 3 }}>Height</div><input type="number" value={customH} onChange={e => setCustomH(e.target.value)} style={{ width: "100%", padding: "6px 8px", borderRadius: 6, background: "var(--surface)", border: "1px solid var(--border)", color: "var(--text-primary)", fontSize: 12, fontFamily: "monospace", outline: "none" }} /></div>
-        <button onClick={() => { const w = parseInt(customW), h = parseInt(customH); if (w > 0 && h > 0) { setCanvasConfig(prev => ({ ...prev, width: w, height: h })); setSelectedPreset(CANVAS_PRESETS.length - 1); setTimeout(() => fitCanvas(), 50); } }} style={{ padding: "6px 12px", borderRadius: 8, background: "var(--accent)", color: "black", fontSize: 11, fontFamily: "monospace", fontWeight: 700, border: "none", cursor: "pointer", alignSelf: "flex-end" }}>Apply</button>
+        <div style={{ flex: 1 }}><div style={{ fontSize: 9, color: "var(--text-muted)", fontFamily: "var(--font-inter)", marginBottom: 3 }}>Height</div><input type="number" value={customH} onChange={e => setCustomH(e.target.value)} style={{ width: "100%", padding: "6px 8px", borderRadius: 6, background: "var(--surface)", border: "1px solid var(--border)", color: "var(--text-primary)", fontSize: 12, fontFamily: "var(--font-inter)", outline: "none" }} /></div>
+        <button onClick={() => { const w = parseInt(customW), h = parseInt(customH); if (w > 0 && h > 0) { setCanvasConfig(prev => ({ ...prev, width: w, height: h })); setSelectedPreset(CANVAS_PRESETS.length - 1); setTimeout(() => fitCanvas(), 50); } }} style={{ padding: "6px 12px", borderRadius: 8, background: "var(--accent)", color: "black", fontSize: 11, fontFamily: "var(--font-inter)", fontWeight: 700, border: "none", cursor: "pointer", alignSelf: "flex-end" }}>Apply</button>
         </div>
         </div>
         </div>
         <div>
-        <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "monospace", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.08em" }}>Background Color</p>
+        <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "var(--font-inter)", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.08em" }}>Background Color</p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 6 }}>
         {BG_COLORS.map(bc => (
           <button key={bc.value} onClick={() => setCanvasConfig(prev => ({ ...prev, bgColor: bc.value }))} title={bc.label} style={{ padding: "8px 4px", borderRadius: 8, border: canvasConfig.bgColor === bc.value ? "2px solid var(--accent)" : "1.5px solid var(--border)", background: "var(--surface-2)", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 4, transition: "all 0.15s" }}>
           <div style={{ width: 24, height: 24, borderRadius: 6, background: bc.value, border: "1px solid rgba(255,255,255,0.1)" }} />
-          <span style={{ fontSize: 9, color: canvasConfig.bgColor === bc.value ? "var(--accent)" : "var(--text-muted)", fontFamily: "monospace" }}>{bc.label}</span>
+          <span style={{ fontSize: 9, color: canvasConfig.bgColor === bc.value ? "var(--accent)" : "var(--text-muted)", fontFamily: "var(--font-inter)" }}>{bc.label}</span>
           </button>
         ))}
         </div>
         <div style={{ marginTop: 8, display: "flex", alignItems: "center", gap: 8 }}>
         <input type="color" value={canvasConfig.bgColor} onChange={e => setCanvasConfig(prev => ({ ...prev, bgColor: e.target.value }))} style={{ width: 32, height: 32, borderRadius: 6, border: "1px solid var(--border)", background: "transparent", cursor: "pointer", padding: 2 }} />
-        <input type="text" value={canvasConfig.bgColor} onChange={e => { if (/^#[0-9a-fA-F]{0,6}$/.test(e.target.value)) setCanvasConfig(prev => ({ ...prev, bgColor: e.target.value })); }} style={{ flex: 1, padding: "6px 10px", borderRadius: 8, background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--text-primary)", fontSize: 12, fontFamily: "monospace", outline: "none" }} />
+        <input type="text" value={canvasConfig.bgColor} onChange={e => { if (/^#[0-9a-fA-F]{0,6}$/.test(e.target.value)) setCanvasConfig(prev => ({ ...prev, bgColor: e.target.value })); }} style={{ flex: 1, padding: "6px 10px", borderRadius: 8, background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--text-primary)", fontSize: 12, fontFamily: "var(--font-inter)", outline: "none" }} />
         </div>
         </div>
         <div>
-        <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "monospace", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.08em" }}>Background Pattern</p>
+        <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "var(--font-inter)", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.08em" }}>Background Pattern</p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 5 }}>
         {BG_PATTERNS.map(bp => (
           <button key={bp.value} onClick={() => setCanvasConfig(prev => ({ ...prev, bgPattern: bp.value }))} style={{ padding: "8px 4px", borderRadius: 8, border: canvasConfig.bgPattern === bp.value ? "1.5px solid var(--accent-border)" : "1px solid var(--border)", background: canvasConfig.bgPattern === bp.value ? "var(--accent-dim)" : "var(--surface-2)", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: 4, transition: "all 0.15s" }}>
@@ -992,18 +992,18 @@ export default function WhiteboardPage() {
           {bp.value === "dots" && <svg width="32" height="24" style={{ position: "absolute", inset: 0 }}>{[8, 16, 24].map(x => [8, 16].map(y => <circle key={`${x}-${y}`} cx={x} cy={y} r={1.2} fill="rgba(255,255,255,0.3)" />))}</svg>}
           {bp.value === "lines" && <svg width="32" height="24" style={{ position: "absolute", inset: 0 }}>{[6, 12, 18].map(y => <line key={y} x1={0} y1={y} x2={32} y2={y} stroke="rgba(255,255,255,0.15)" strokeWidth={0.8} />)}</svg>}
           </div>
-          <span style={{ fontSize: 9, color: canvasConfig.bgPattern === bp.value ? "var(--accent)" : "var(--text-muted)", fontFamily: "monospace" }}>{bp.label}</span>
+          <span style={{ fontSize: 9, color: canvasConfig.bgPattern === bp.value ? "var(--accent)" : "var(--text-muted)", fontFamily: "var(--font-inter)" }}>{bp.label}</span>
           </button>
         ))}
         </div>
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 10px", borderRadius: 10, background: "var(--surface-2)", border: "1px solid var(--border)" }}>
-        <span style={{ fontSize: 12, color: "var(--text-secondary)", fontFamily: "monospace" }}>Show canvas border</span>
+        <span style={{ fontSize: 12, color: "var(--text-secondary)", fontFamily: "var(--font-inter)" }}>Show canvas border</span>
         <button onClick={() => setCanvasConfig(prev => ({ ...prev, showBorder: !prev.showBorder }))} style={{ width: 40, height: 22, borderRadius: 99, background: canvasConfig.showBorder ? "var(--accent)" : "var(--border)", border: "none", cursor: "pointer", position: "relative", transition: "background 0.2s" }}>
         <div style={{ width: 16, height: 16, borderRadius: "50%", background: "#fff", position: "absolute", top: 3, left: canvasConfig.showBorder ? 21 : 3, transition: "left 0.2s", boxShadow: "0 1px 3px rgba(0,0,0,0.3)" }} />
         </button>
         </div>
-        {canvasConfig.width > 0 && <button onClick={() => { fitCanvas(); setShowCanvasPanel(false); }} style={{ padding: "9px 0", borderRadius: 10, background: "var(--accent-dim)", border: "1px solid var(--accent-border)", color: "var(--accent)", fontSize: 12, fontFamily: "monospace", fontWeight: 700, cursor: "pointer", width: "100%" }}>⊡ Fit Canvas to View</button>}
+        {canvasConfig.width > 0 && <button onClick={() => { fitCanvas(); setShowCanvasPanel(false); }} style={{ padding: "9px 0", borderRadius: 10, background: "var(--accent-dim)", border: "1px solid var(--accent-border)", color: "var(--accent)", fontSize: 12, fontFamily: "var(--font-inter)", fontWeight: 700, cursor: "pointer", width: "100%" }}>⊡ Fit Canvas to View</button>}
         </div>
         </div>
       )}
@@ -1023,8 +1023,8 @@ export default function WhiteboardPage() {
       {/* Selected: delete */}
       {selectedShape && (
         <div>
-        <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "monospace", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>Selected</p>
-        <button onClick={deleteSelected} style={{ width: "100%", padding: "6px 0", borderRadius: 8, border: "1px solid rgba(255,77,79,0.3)", background: "rgba(255,77,79,0.08)", color: "#ff4d4f", fontSize: 11, fontFamily: "monospace", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
+        <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "var(--font-inter)", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>Selected</p>
+        <button onClick={deleteSelected} style={{ width: "100%", padding: "6px 0", borderRadius: 8, border: "1px solid rgba(255,77,79,0.3)", background: "rgba(255,77,79,0.08)", color: "#fda4af", fontSize: 11, fontFamily: "var(--font-inter)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
         <Trash2 size={12} /> Delete (Del)
         </button>
         </div>
@@ -1033,7 +1033,7 @@ export default function WhiteboardPage() {
       {/* ── DRAW STYLE ── */}
       {showStylePicker && (
         <div>
-        <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "monospace", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>Style</p>
+        <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "var(--font-inter)", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>Style</p>
         <div style={{ display: "flex", gap: 4 }}>
         {([
           { value: "rough" as DrawStyle, label: "✏ Rough" },
@@ -1055,15 +1055,15 @@ export default function WhiteboardPage() {
       {/* ── FONT CONTROLS (for text/sticky) ── */}
       {showFontPicker && (
         <div>
-        <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "monospace", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>Font</p>
+        <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "var(--font-inter)", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>Font</p>
         {/* Font family */}
         <select
-        value={selectedShape ? (selectedShape.fontFamily || "'DM Mono', monospace") : fontFamily}
+        value={selectedShape ? (selectedShape.fontFamily || "Inter, sans-serif") : fontFamily}
         onChange={e => {
           setFontFamily(e.target.value);
           if (selectedShape) updateSelected({ fontFamily: e.target.value });
         }}
-        style={{ width: "100%", padding: "6px 8px", borderRadius: 8, background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--text-primary)", fontSize: 12, fontFamily: "monospace", cursor: "pointer", outline: "none", marginBottom: 6 }}
+        style={{ width: "100%", padding: "6px 8px", borderRadius: 8, background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--text-primary)", fontSize: 12, fontFamily: "var(--font-inter)", cursor: "pointer", outline: "none", marginBottom: 6 }}
         >
         {FONT_OPTIONS.map(f => <option key={f.value} value={f.value} style={{ fontFamily: f.value }}>{f.label}</option>)}
         </select>
@@ -1075,33 +1075,33 @@ export default function WhiteboardPage() {
           setFontSize(Number(e.target.value));
           if (selectedShape) updateSelected({ fontSize: Number(e.target.value) });
         }}
-        style={{ flex: 1, padding: "5px 6px", borderRadius: 7, background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--text-primary)", fontSize: 12, fontFamily: "monospace", cursor: "pointer", outline: "none" }}
+        style={{ flex: 1, padding: "5px 6px", borderRadius: 7, background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--text-primary)", fontSize: 12, fontFamily: "var(--font-inter)", cursor: "pointer", outline: "none" }}
         >
         {FONT_SIZES.map(s => <option key={s} value={s}>{s}px</option>)}
         </select>
         <button
         title="Bold"
         onClick={() => { const v = selectedShape ? !(selectedShape.fontBold ?? false) : !fontBold; setFontBold(v); if (selectedShape) updateSelected({ fontBold: v }); }}
-        style={{ width: 30, height: 30, borderRadius: 7, border: (selectedShape ? selectedShape.fontBold : fontBold) ? "1.5px solid var(--accent-border)" : "1px solid var(--border)", background: (selectedShape ? selectedShape.fontBold : fontBold) ? "var(--accent-dim)" : "var(--surface-2)", color: (selectedShape ? selectedShape.fontBold : fontBold) ? "var(--accent)" : "var(--text-muted)", cursor: "pointer", fontFamily: "serif", fontSize: 13, fontWeight: 700 }}>B</button>
+        style={{ width: 30, height: 30, borderRadius: 7, border: (selectedShape ? selectedShape.fontBold : fontBold) ? "1.5px solid var(--accent-border)" : "1px solid var(--border)", background: (selectedShape ? selectedShape.fontBold : fontBold) ? "var(--accent-dim)" : "var(--surface-2)", color: (selectedShape ? selectedShape.fontBold : fontBold) ? "var(--accent)" : "var(--text-muted)", cursor: "pointer", fontFamily: "var(--font-inter)", fontSize: 13, fontWeight: 700 }}>B</button>
         <button
         title="Italic"
         onClick={() => { const v = selectedShape ? !(selectedShape.fontItalic ?? false) : !fontItalic; setFontItalic(v); if (selectedShape) updateSelected({ fontItalic: v }); }}
-        style={{ width: 30, height: 30, borderRadius: 7, border: (selectedShape ? selectedShape.fontItalic : fontItalic) ? "1.5px solid var(--accent-border)" : "1px solid var(--border)", background: (selectedShape ? selectedShape.fontItalic : fontItalic) ? "var(--accent-dim)" : "var(--surface-2)", color: (selectedShape ? selectedShape.fontItalic : fontItalic) ? "var(--accent)" : "var(--text-muted)", cursor: "pointer", fontFamily: "serif", fontSize: 13, fontStyle: "italic" }}>I</button>
+        style={{ width: 30, height: 30, borderRadius: 7, border: (selectedShape ? selectedShape.fontItalic : fontItalic) ? "1.5px solid var(--accent-border)" : "1px solid var(--border)", background: (selectedShape ? selectedShape.fontItalic : fontItalic) ? "var(--accent-dim)" : "var(--surface-2)", color: (selectedShape ? selectedShape.fontItalic : fontItalic) ? "var(--accent)" : "var(--text-muted)", cursor: "pointer", fontFamily: "var(--font-inter)", fontSize: 13, fontStyle: "italic" }}>I</button>
         </div>
         {/* Font preview */}
-        <div style={{ padding: "6px 8px", borderRadius: 7, background: "var(--surface-2)", border: "1px solid var(--border)", fontSize: selectedShape ? Math.min(selectedShape.fontSize || 18, 18) : Math.min(fontSize, 18), fontFamily: selectedShape ? (selectedShape.fontFamily || "'DM Mono', monospace") : fontFamily, fontWeight: (selectedShape ? selectedShape.fontBold : fontBold) ? 700 : 400, fontStyle: (selectedShape ? selectedShape.fontItalic : fontItalic) ? "italic" : "normal", color: color, lineHeight: 1.3 }}>
+        <div style={{ padding: "6px 8px", borderRadius: 7, background: "var(--surface-2)", border: "1px solid var(--border)", fontSize: selectedShape ? Math.min(selectedShape.fontSize || 18, 18) : Math.min(fontSize, 18), fontFamily: selectedShape ? (selectedShape.fontFamily || "Inter, sans-serif") : fontFamily, fontWeight: (selectedShape ? selectedShape.fontBold : fontBold) ? 700 : 400, fontStyle: (selectedShape ? selectedShape.fontItalic : fontItalic) ? "italic" : "normal", color: color, lineHeight: 1.3 }}>
         Aa — Preview
         </div>
         {/* Double click tip */}
         {selectedShape && (selectedShape.type === "text" || selectedShape.type === "sticky") && (
-          <p style={{ fontSize: 9, color: "var(--text-muted)", fontFamily: "monospace", marginTop: 4 }}>Double-click to edit text</p>
+          <p style={{ fontSize: 9, color: "var(--text-muted)", fontFamily: "var(--font-inter)", marginTop: 4 }}>Double-click to edit text</p>
         )}
         </div>
       )}
 
       {/* Stroke color */}
       <div>
-      <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "monospace", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>Stroke</p>
+      <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "var(--font-inter)", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>Stroke</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
       {COLORS.map(c => <button key={c} onClick={() => { setColor(c); if (selectedShape) updateSelected({ color: c }); }} style={{ width: 20, height: 20, borderRadius: "50%", background: c, border: color === c ? "2px solid white" : "2px solid transparent", cursor: "pointer", boxShadow: color === c ? `0 0 8px ${c}` : "none", transition: "all 0.15s" }} />)}
       </div>
@@ -1109,7 +1109,7 @@ export default function WhiteboardPage() {
 
       {/* Fill */}
       <div>
-      <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "monospace", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>Fill</p>
+      <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "var(--font-inter)", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>Fill</p>
       <div style={{ display: "flex", gap: 5, flexWrap: "wrap" }}>
       {FILLS.map((f, i) => <button key={i} onClick={() => { setFill(f); if (selectedShape) updateSelected({ fill: f }); }} style={{ width: 20, height: 20, borderRadius: 4, background: f === "transparent" ? "transparent" : f, border: fill === f ? "2px solid var(--accent)" : "1.5px solid var(--border)", cursor: "pointer", position: "relative", overflow: "hidden" }}>{f === "transparent" && <div style={{ position: "absolute", inset: 0, background: "repeating-linear-gradient(45deg, #333 0px, #333 2px, transparent 2px, transparent 8px)" }} />}</button>)}
       </div>
@@ -1117,20 +1117,20 @@ export default function WhiteboardPage() {
 
       {/* Stroke width */}
       <div>
-      <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "monospace", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>Width</p>
+      <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "var(--font-inter)", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>Width</p>
       <div style={{ display: "flex", gap: 5, alignItems: "center" }}>
       {STROKE_WIDTHS.map(w => <button key={w} onClick={() => { setStrokeWidth(w); if (selectedShape) updateSelected({ strokeWidth: w }); }} style={{ width: 28, height: 28, borderRadius: 6, border: strokeWidth === w ? "1.5px solid var(--accent)" : "1.5px solid var(--border)", background: strokeWidth === w ? "var(--accent-dim)" : "transparent", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}><div style={{ width: 14, height: w, background: strokeWidth === w ? "var(--accent)" : "var(--text-muted)", borderRadius: 99 }} /></button>)}
       </div>
       </div>
 
       {/* Stats */}
-      <div style={{ padding: "6px 8px", borderRadius: 8, background: "var(--surface-2)", fontSize: 10, color: "var(--text-muted)", fontFamily: "monospace", display: "flex", justifyContent: "space-between" }}>
+      <div style={{ padding: "6px 8px", borderRadius: 8, background: "var(--surface-2)", fontSize: 10, color: "var(--text-muted)", fontFamily: "var(--font-inter)", display: "flex", justifyContent: "space-between" }}>
       <span>Objects</span><span style={{ color: "var(--accent)", fontWeight: 600 }}>{shapes.length}</span>
       </div>
       </div>
 
       {/* BOTTOM: Status pill */}
-      <div style={{ position: "absolute", bottom: 20, left: "50%", transform: "translateX(-50%)", zIndex: 40, display: "flex", alignItems: "center", gap: 8, background: "var(--surface)", border: "1px solid var(--accent-border)", borderRadius: 99, padding: "6px 16px", fontSize: 11, fontFamily: "monospace", color: "var(--accent)", boxShadow: "0 0 20px rgba(0,245,160,0.1)", whiteSpace: "nowrap" }}>
+      <div style={{ position: "absolute", bottom: 20, left: "50%", transform: "translateX(-50%)", zIndex: 40, display: "flex", alignItems: "center", gap: 8, background: "var(--surface)", border: "1px solid var(--accent-border)", borderRadius: 99, padding: "6px 16px", fontSize: 11, fontFamily: "var(--font-inter)", color: "var(--accent)", boxShadow: "0 0 20px rgba(196,181,253,0.1)", whiteSpace: "nowrap" }}>
       <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--accent)", display: "inline-block", flexShrink: 0 }} />
       {toolButtons.find(t => t.id === tool)?.label?.split(" (")[0] || tool}
       {tool === "select" && selectedId ? <span style={{ color: "var(--text-muted)", fontSize: 10 }}>• Drag to move • Handles to resize • Double-click text to edit • Del to delete</span> : <span style={{ color: "var(--text-muted)", fontSize: 10 }}>• Scroll to zoom • Alt+drag to pan • Ctrl+S to save</span>}
@@ -1143,32 +1143,32 @@ export default function WhiteboardPage() {
         <div onClick={() => setShowInvite(false)} style={{ position: "absolute", inset: 0, zIndex: 50, background: "rgba(0,0,0,0.45)", backdropFilter: "blur(2px)" }} />
         <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%, -50%)", zIndex: 51, width: 420, background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 20, padding: 28, boxShadow: "0 24px 80px rgba(0,0,0,0.6)" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
-        <div><h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: "var(--text-primary)", fontFamily: "monospace" }}>Invite Collaborators</h3><p style={{ margin: "4px 0 0", fontSize: 12, color: "var(--text-muted)", fontFamily: "monospace" }}>Work together in real-time</p></div>
+        <div><h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: "var(--text-primary)", fontFamily: "var(--font-inter)" }}>Invite Collaborators</h3><p style={{ margin: "4px 0 0", fontSize: 12, color: "var(--text-muted)", fontFamily: "var(--font-inter)" }}>Work together in real-time</p></div>
         <button onClick={() => setShowInvite(false)} style={{ width: 32, height: 32, borderRadius: 8, border: "1px solid var(--border)", background: "transparent", color: "var(--text-muted)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}><X size={14} /></button>
         </div>
         <div style={{ marginBottom: 16 }}>
-        <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "monospace", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>Share Link</p>
+        <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "var(--font-inter)", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>Share Link</p>
         <div style={{ display: "flex", gap: 8 }}>
-        <div style={{ flex: 1, padding: "8px 12px", borderRadius: 10, background: "var(--surface-2)", border: "1px solid var(--border)", fontSize: 11, fontFamily: "monospace", color: "var(--text-muted)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{typeof window !== "undefined" ? window.location.href : "https://app.revivalhq.com/whiteboard"}</div>
-        <button onClick={handleCopyLink} style={{ padding: "8px 14px", borderRadius: 10, background: linkCopied ? "var(--accent-dim)" : "var(--surface-2)", border: linkCopied ? "1px solid var(--accent-border)" : "1px solid var(--border)", color: linkCopied ? "var(--accent)" : "var(--text-secondary)", fontSize: 11, fontFamily: "monospace", cursor: "pointer", display: "flex", alignItems: "center", gap: 6, whiteSpace: "nowrap" }}>{linkCopied ? <CheckCircle2 size={13} /> : <Copy size={13} />}{linkCopied ? "Copied!" : "Copy"}</button>
+        <div style={{ flex: 1, padding: "8px 12px", borderRadius: 10, background: "var(--surface-2)", border: "1px solid var(--border)", fontSize: 11, fontFamily: "var(--font-inter)", color: "var(--text-muted)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{typeof window !== "undefined" ? window.location.href : "https://app.revivalhq.com/whiteboard"}</div>
+        <button onClick={handleCopyLink} style={{ padding: "8px 14px", borderRadius: 10, background: linkCopied ? "var(--accent-dim)" : "var(--surface-2)", border: linkCopied ? "1px solid var(--accent-border)" : "1px solid var(--border)", color: linkCopied ? "var(--accent)" : "var(--text-secondary)", fontSize: 11, fontFamily: "var(--font-inter)", cursor: "pointer", display: "flex", alignItems: "center", gap: 6, whiteSpace: "nowrap" }}>{linkCopied ? <CheckCircle2 size={13} /> : <Copy size={13} />}{linkCopied ? "Copied!" : "Copy"}</button>
         </div>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}><div style={{ flex: 1, height: 1, background: "var(--border)" }} /><span style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "monospace" }}>OR INVITE BY EMAIL</span><div style={{ flex: 1, height: 1, background: "var(--border)" }} /></div>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}><div style={{ flex: 1, height: 1, background: "var(--border)" }} /><span style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "var(--font-inter)" }}>OR INVITE BY EMAIL</span><div style={{ flex: 1, height: 1, background: "var(--border)" }} /></div>
         <div style={{ marginBottom: 12 }}>
-        <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "monospace", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>Email address</p>
+        <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "var(--font-inter)", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>Email address</p>
         <div style={{ display: "flex", gap: 8 }}>
-        <input type="email" value={inviteEmail} onChange={e => setInviteEmail(e.target.value)} onKeyDown={e => { if (e.key === "Enter") handleSendInvite(); }} placeholder="colleague@company.com" style={{ flex: 1, padding: "9px 12px", borderRadius: 10, background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--text-primary)", fontSize: 13, fontFamily: "monospace", outline: "none" }} />
-        <button onClick={handleSendInvite} style={{ padding: "9px 16px", borderRadius: 10, background: inviteSent ? "var(--accent-dim)" : "var(--accent)", border: inviteSent ? "1px solid var(--accent-border)" : "none", color: inviteSent ? "var(--accent)" : "black", fontSize: 12, fontFamily: "monospace", fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", gap: 6, whiteSpace: "nowrap" }}>{inviteSent ? <><CheckCircle2 size={13} /> Sent!</> : <><Mail size={13} /> Send</>}</button>
+        <input type="email" value={inviteEmail} onChange={e => setInviteEmail(e.target.value)} onKeyDown={e => { if (e.key === "Enter") handleSendInvite(); }} placeholder="colleague@company.com" style={{ flex: 1, padding: "9px 12px", borderRadius: 10, background: "var(--surface-2)", border: "1px solid var(--border)", color: "var(--text-primary)", fontSize: 13, fontFamily: "var(--font-inter)", outline: "none" }} />
+        <button onClick={handleSendInvite} style={{ padding: "9px 16px", borderRadius: 10, background: inviteSent ? "var(--accent-dim)" : "var(--accent)", border: inviteSent ? "1px solid var(--accent-border)" : "none", color: inviteSent ? "var(--accent)" : "black", fontSize: 12, fontFamily: "var(--font-inter)", fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", gap: 6, whiteSpace: "nowrap" }}>{inviteSent ? <><CheckCircle2 size={13} /> Sent!</> : <><Mail size={13} /> Send</>}</button>
         </div>
         </div>
         <div>
-        <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "monospace", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.08em" }}>Currently active · {collaborators.length}</p>
+        <p style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "var(--font-inter)", marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.08em" }}>Currently active · {collaborators.length}</p>
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
         {collaborators.map((c, i) => (
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 10px", borderRadius: 10, background: "var(--surface-2)" }}>
           <div style={{ width: 28, height: 28, borderRadius: "50%", background: c.color, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 9, fontWeight: 700, color: "#000", flexShrink: 0 }}>{c.initials}</div>
-          <div><div style={{ fontSize: 12, color: "var(--text-primary)", fontFamily: "monospace", fontWeight: 600 }}>{c.name}</div><div style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "monospace" }}>Owner</div></div>
-          <div style={{ marginLeft: "auto", width: 7, height: 7, borderRadius: "50%", background: "#00f5a0", boxShadow: "0 0 6px #00f5a0" }} />
+          <div><div style={{ fontSize: 12, color: "var(--text-primary)", fontFamily: "var(--font-inter)", fontWeight: 600 }}>{c.name}</div><div style={{ fontSize: 10, color: "var(--text-muted)", fontFamily: "var(--font-inter)" }}>Owner</div></div>
+          <div style={{ marginLeft: "auto", width: 7, height: 7, borderRadius: "50%", background: "#c4b5fd", boxShadow: "0 0 6px #c4b5fd" }} />
           </div>
         ))}
         </div>

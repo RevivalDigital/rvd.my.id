@@ -20,6 +20,8 @@ const pbBaseUrl =
 const pb = new PocketBase(pbBaseUrl);
 pb.autoCancellation(false);
 
+let presenceRejected = false;
+
 const CHANNELS = [
   { id: "general", label: "general" },
   { id: "dev", label: "dev" },
@@ -82,9 +84,9 @@ type ReactionRecord = {
 };
 
 const avatarColors: Record<string, string> = {
-  Alex: "#00f5a0",
-  Rina: "#1890ff",
-  Dito: "#faad14",
+  Alex: "#c4b5fd",
+  Rina: "#93c5fd",
+  Dito: "#fde68a",
 };
 
 function getAvatarColor(name: string) {
@@ -93,7 +95,7 @@ function getAvatarColor(name: string) {
   for (let i = 0; i < name.length; i++) {
     hash = name.charCodeAt(i) + ((hash << 5) - hash);
   }
-  const colors = ["#00f5a0", "#1890ff", "#faad14", "#ff4d4f", "#9b59b6"];
+  const colors = ["#c4b5fd", "#93c5fd", "#fde68a", "#fda4af", "#d8b4fe"];
   return colors[Math.abs(hash) % colors.length];
 }
 
@@ -388,33 +390,42 @@ export default function ChatPage() {
   }, [activeChannel]);
 
   useEffect(() => {
-    const authModel = pb.authStore.model as any;
-    if (!authModel?.id) return;
+    const userId = (pb.authStore.model as any)?.id as string | undefined;
+    if (!userId) return;
 
-    let cancelled = false;
-
-    async function setOnline(isOnline: boolean) {
+    const setOnline = async (isOnline: boolean) => {
+      if (presenceRejected || !pb.authStore.isValid) return;
       try {
-        await pb
-          .collection("users")
-          .update(authModel.id, { is_online: isOnline });
+        await pb.collection("users").update(userId, { is_online: isOnline });
       } catch (error) {
+        const status = (error as { status?: number }).status;
+        if (status === 401 || status === 403 || status === 404) {
+          presenceRejected = true;
+          console.warn(
+            `Presence is disabled: PocketBase rejected is_online updates (status ${status}).`
+          );
+          return;
+        }
         console.error("Failed to update online status", error);
       }
-    }
-
-    setOnline(true);
-
-    const handleBeforeUnload = () => {
-      setOnline(false);
     };
 
-    window.addEventListener("beforeunload", handleBeforeUnload);
+    let announcedOnline = false;
+    const goOnline = setTimeout(() => {
+      announcedOnline = true;
+      void setOnline(true);
+    }, 0);
+
+    const handlePageHide = () => {
+      if (announcedOnline) void setOnline(false);
+    };
+
+    window.addEventListener("pagehide", handlePageHide);
 
     return () => {
-      cancelled = true;
-      window.removeEventListener("beforeunload", handleBeforeUnload);
-      setOnline(false);
+      clearTimeout(goOnline);
+      window.removeEventListener("pagehide", handlePageHide);
+      if (announcedOnline) void setOnline(false);
     };
   }, []);
 
